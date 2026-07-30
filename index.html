@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DDL vs DML — Entendendo o Banco de Dados</title>
+  <meta name="description" content="Aula interativa sobre a diferença entre comandos DDL e DML em bancos de dados SQL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra de progresso -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Navegação lateral -->
+  <nav class="dots" id="dotsNav" aria-label="Navegação entre seções"></nav>
+
+  <!-- ============ SEÇÃO 0: CAPA ============ -->
+  <section class="slide hero" id="sec-0" data-title="Início">
+    <div class="hero-inner">
+      <span class="tag">Semana 12 · Banco de Dados</span>
+      <h1 class="hero-title">DDL <span class="vs">vs</span> DML</h1>
+      <p class="hero-sub">Como a gente <strong>constrói</strong> e como a gente <strong>usa</strong> um banco de dados.</p>
+      <div class="terminal-preview">
+        <div class="term-header">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="term-title">banco_da_escola.sql</span>
+        </div>
+        <pre class="term-body"><code><span class="c-key">CREATE TABLE</span> alunos (
+  id <span class="c-type">INT</span> <span class="c-key">PRIMARY KEY</span>,
+  nome <span class="c-type">VARCHAR</span>(100)
+);  <span class="c-comment">-- isso é DDL: cria a estrutura</span>
+
+<span class="c-key">INSERT INTO</span> alunos <span class="c-key">VALUES</span> (1, <span class="c-str">'Você'</span>);
+<span class="c-comment">-- isso é DML: coloca dados dentro</span></code></pre>
+      </div>
+      <button class="btn-primary" data-goto="1">Começar a aula ↓</button>
+    </div>
+  </section>
+
+  <!-- ============ SEÇÃO 1: ANALOGIA ============ -->
+  <section class="slide" id="sec-1" data-title="A ideia">
+    <div class="content">
+      <span class="kicker">Para começar a pensar</span>
+      <h2>Imagine uma estante de livros</h2>
+      <div class="cards-2">
+        <div class="card accent-ddl">
+          <div class="card-icon">🏗️</div>
+          <h3>Construir a estante</h3>
+          <p>Montar as prateleiras, definir o tamanho, quantas divisórias vão existir. Você mexe na <strong>estrutura</strong>.</p>
+          <span class="chip chip-ddl">Isso é DDL</span>
+        </div>
+        <div class="card accent-dml">
+          <div class="card-icon">📚</div>
+          <h3>Guardar os livros</h3>
+          <p>Colocar, tirar e trocar os livros de lugar. A estante continua a mesma — muda só o <strong>conteúdo</strong>.</p>
+          <span class="chip chip-dml">Isso é DML</span>
+        </div>
+      </div>
+      <p class="big-idea">No banco de dados é a mesma coisa: <span class="hl-ddl">DDL</span> define a estrutura, <span class="hl-dml">DML</span> mexe nos dados.</p>
+    </div>
+  </section>
+
+  <!-- ============ SEÇÃO 2: DDL ============ -->
+  <section class="slide" id="sec-2" data-title="DDL">
+    <div class="content">
+      <span class="kicker kicker-ddl">Data Definition Language</span>
+      <h2>DDL — a <span class="hl-ddl">estrutura</span></h2>
+      <p class="lead">Comandos que criam, alteram ou apagam a estrutura do banco (tabelas, colunas, índices).</p>
+      <div class="cmd-grid">
+        <div class="cmd"><span class="cmd-name">CREATE</span><span class="cmd-desc">Cria tabelas, bancos e índices</span></div>
+        <div class="cmd"><span class="cmd-name">ALTER</span><span class="cmd-desc">Modifica uma estrutura existente</span></div>
+        <div class="cmd"><span class="cmd-name">DROP</span><span class="cmd-desc">Apaga a estrutura por completo</span></div>
+        <div class="cmd"><span class="cmd-name">TRUNCATE</span><span class="cmd-desc">Esvazia a tabela, mas mantém a estrutura</span></div>
+      </div>
+      <div class="terminal-preview">
+        <div class="term-header">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="term-title">exemplo_ddl.sql</span>
+        </div>
+        <pre class="term-body"><code><span class="c-key">CREATE TABLE</span> produtos (
+  id <span class="c-type">INT</span> <span class="c-key">PRIMARY KEY</span>,
+  nome <span class="c-type">VARCHAR</span>(80),
+  preco <span class="c-type">DECIMAL</span>(10,2)
+);
+
+<span class="c-key">ALTER TABLE</span> produtos <span class="c-key">ADD</span> estoque <span class="c-type">INT</span>;
+
+<span class="c-key">DROP TABLE</span> produtos;</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SEÇÃO 3: DML ============ -->
+  <section class="slide" id="sec-3" data-title="DML">
+    <div class="content">
+      <span class="kicker kicker-dml">Data Manipulation Language</span>
+      <h2>DML — os <span class="hl-dml">dados</span></h2>
+      <p class="lead">Comandos que inserem, consultam, atualizam ou removem os dados que estão dentro das tabelas.</p>
+      <div class="cmd-grid">
+        <div class="cmd dml"><span class="cmd-name">INSERT</span><span class="cmd-desc">Adiciona novos registros</span></div>
+        <div class="cmd dml"><span class="cmd-name">SELECT</span><span class="cmd-desc">Consulta / lê os dados</span></div>
+        <div class="cmd dml"><span class="cmd-name">UPDATE</span><span class="cmd-desc">Atualiza registros existentes</span></div>
+        <div class="cmd dml"><span class="cmd-name">DELETE</span><span class="cmd-desc">Remove registros específicos</span></div>
+      </div>
+      <div class="terminal-preview">
+        <div class="term-header">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="term-title">exemplo_dml.sql</span>
+        </div>
+        <pre class="term-body"><code><span class="c-key">INSERT INTO</span> produtos <span class="c-key">VALUES</span> (1, <span class="c-str">'Teclado'</span>, 120.00);
+
+<span class="c-key">SELECT</span> nome, preco <span class="c-key">FROM</span> produtos;
+
+<span class="c-key">UPDATE</span> produtos <span class="c-key">SET</span> preco = 99.90 <span class="c-key">WHERE</span> id = 1;
+
+<span class="c-key">DELETE FROM</span> produtos <span class="c-key">WHERE</span> id = 1;</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SEÇÃO 4: COMPARAÇÃO ============ -->
+  <section class="slide" id="sec-4" data-title="Comparar">
+    <div class="content">
+      <span class="kicker">O resumo que salva na prova</span>
+      <h2>Lado a lado</h2>
+      <div class="compare">
+        <table class="compare-table">
+          <thead>
+            <tr><th></th><th class="th-ddl">DDL</th><th class="th-dml">DML</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>O que mexe</td><td>A estrutura</td><td>Os dados</td></tr>
+            <tr><td>Comandos</td><td>CREATE, ALTER, DROP, TRUNCATE</td><td>INSERT, SELECT, UPDATE, DELETE</td></tr>
+            <tr><td>Analogia</td><td>Montar a estante</td><td>Guardar os livros</td></tr>
+            <tr><td>Frequência</td><td>Menos vezes (define uma vez)</td><td>O tempo todo (uso diário)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tip">💡 Dica de ouro: se o comando muda <strong>como a tabela é</strong> → DDL. Se muda <strong>o que tem dentro</strong> → DML.</p>
+    </div>
+  </section>
+
+  <!-- ============ SEÇÃO 5: CONSOLE INTERATIVO ============ -->
+  <section class="slide" id="sec-5" data-title="Console">
+    <div class="content">
+      <span class="kicker">Hora de testar</span>
+      <h2>Console SQL — teste você mesmo</h2>
+      <p class="lead">Digite um comando e veja o resultado. Já temos a tabela <code>alunos</code> criada com alguns registros.</p>
+      <div class="console">
+        <div class="console-toolbar">
+          <button class="pill" data-sql="SELECT * FROM alunos;">SELECT * FROM alunos;</button>
+          <button class="pill" data-sql="INSERT INTO alunos VALUES (4, 'Maria', 17);">INSERT novo aluno</button>
+          <button class="pill" data-sql="UPDATE alunos SET idade = 18 WHERE id = 1;">UPDATE idade</button>
+          <button class="pill" data-sql="DELETE FROM alunos WHERE id = 2;">DELETE aluno</button>
+          <button class="pill" data-sql="CREATE TABLE notas (id INT, valor DECIMAL);">CREATE TABLE</button>
+        </div>
+        <div class="console-input-row">
+          <span class="prompt">sql&gt;</span>
+          <input type="text" id="sqlInput" class="sql-input" placeholder="Escreva seu comando SQL aqui..." autocomplete="off" spellcheck="false" />
+          <button class="btn-run" id="runBtn">Executar</button>
+        </div>
+        <div class="console-output" id="consoleOutput" aria-live="polite">
+          <p class="out-hint">O resultado dos seus comandos aparece aqui 👇</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SEÇÃO 6: QUIZ ============ -->
+  <section class="slide" id="sec-6" data-title="Quiz">
+    <div class="content">
+      <span class="kicker">Vamos ver quem tava prestando atenção</span>
+      <h2>Quiz DDL vs DML</h2>
+      <div class="quiz" id="quiz">
+        <div class="quiz-progress">
+          <span id="quizCount">Pergunta 1 de 8</span>
+          <span id="quizScore">Acertos: 0</span>
+        </div>
+        <div class="quiz-card" id="quizCard">
+          <!-- preenchido via JS -->
+        </div>
+      </div>
+      <div class="quiz-result" id="quizResult" hidden>
+        <h3 id="resultTitle"></h3>
+        <p id="resultText"></p>
+        <div class="result-score" id="resultScore"></div>
+        <button class="btn-primary" id="restartBtn">Refazer o quiz ↺</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SEÇÃO 7: ENCERRAMENTO ============ -->
+  <section class="slide hero" id="sec-7" data-title="Fim">
+    <div class="hero-inner">
+      <span class="tag">Encerramento</span>
+      <h1 class="hero-title small">Bora fixar!</h1>
+      <div class="recap">
+        <div class="recap-item"><span class="hl-ddl">DDL</span> = estrutura (CREATE, ALTER, DROP)</div>
+        <div class="recap-item"><span class="hl-dml">DML</span> = dados (INSERT, SELECT, UPDATE, DELETE)</div>
+      </div>
+      <p class="hero-sub">Qualquer dúvida, a gente revisa junto. Valeu, pessoal! 👊</p>
+      <button class="btn-primary" data-goto="0">Voltar ao início ↑</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
